@@ -11,10 +11,13 @@
     "build-storybook": "build-storybook"
   },
   "dependencies": {
+    "antd": "^4.23.2",
     "axios": "^0.27.2",
     "dayjs": "^1.11.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-live": "^2.4.1",
+    "react-router-dom": "^6.4.1",
     "styled-components": "^5.3.5"
   },
   "devDependencies": {

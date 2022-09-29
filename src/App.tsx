@@ -1,11 +1,10 @@
-import "./App.css";
-import HomePage from "./features/home/page";
+import { useRoutes } from "react-router-dom";
+import routes from "./config/routes";
+
 function App() {
-  return (
-    <div className="App">
-      <HomePage />
-    </div>
-  );
+  let element = useRoutes(routes);
+
+  return <div>{element}</div>;
 }
 
 export default App;
