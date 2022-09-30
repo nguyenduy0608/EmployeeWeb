@@ -5,7 +5,7 @@ import HomePage from "../features/home/page";
 
 const routes = [
   {
-    path: "/home",
+    path: "/",
     element: (
       <React.Suspense
         fallback={
