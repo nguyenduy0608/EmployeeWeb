@@ -6,6 +6,7 @@ import { MenuOutlined, SearchOutlined, BellOutlined } from '@ant-design/icons';
 import useWindowSize from '@/hooks/useWindowSize';
 import { TAB_SIZE } from '@/config/theme';
 import CustomScrollbars from '@/components/CustomScrollbars';
+import UserInfo from '@/components/UserInfo';
 
 const Topbar = ({ handleCallbackCollapseMobile }: { handleCallbackCollapseMobile: () => void }) => {
     const { width } = useWindowSize();
@@ -83,7 +84,9 @@ const Topbar = ({ handleCallbackCollapseMobile }: { handleCallbackCollapseMobile
 
                     {width < TAB_SIZE && (
                         <>
-                            <li className="gx-user-nav">User info</li>
+                            <li className="gx-user-nav">
+                                <UserInfo />
+                            </li>
                         </>
                     )}
                 </ul>

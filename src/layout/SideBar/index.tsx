@@ -11,7 +11,6 @@ const SideBar = ({
     collapsedMobile: boolean;
     handleCallbackCollapseMobile: () => void;
 }) => {
-    console.log('🚀 ~ file: index.tsx ~ line 14 ~ collapsedMobile', collapsedMobile);
     const [collapsed, setCollapsed] = React.useState(false);
 
     const { width } = useWindowSize();

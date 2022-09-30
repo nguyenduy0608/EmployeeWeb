@@ -1,22 +1,17 @@
-import { Spin } from "antd";
-import React from "react";
-import NotFoundPage from "../components/NotFound";
-import HomePage from "../features/home/page";
+import CustomerPage from '@/features/customer/pages';
+import NotFoundPage from '../components/NotFound';
+import HomePage from '../features/home/page';
 
 const routes = [
-  {
-    path: "/",
-    element: (
-      <React.Suspense
-        fallback={
-          <Spin style={{ width: "100vw", height: "100vh" }}>Loading...</Spin>
-        }
-      >
-        <HomePage />
-      </React.Suspense>
-    ),
-  },
-  { path: "*", element: <NotFoundPage /> },
+    {
+        path: '/',
+        element: <HomePage />,
+    },
+    {
+        path: '/customer',
+        element: <CustomerPage />,
+    },
+    { path: '*', element: <NotFoundPage /> },
 ];
 
 export default routes;

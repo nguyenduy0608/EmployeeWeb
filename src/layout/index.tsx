@@ -17,16 +17,21 @@ const PageLayout = (PageComponent: React.JSXElementConstructor<any>) => {
 
         return (
             <Layout className="gx-app-layout">
+                {/* sidebar */}
                 <SideBar
                     collapsedMobile={collapsedMobile}
                     handleCallbackCollapseMobile={handleCallbackCollapseMobile}
                 />
+                {/* content */}
                 <Layout>
+                    {/* top content */}
                     {width < TAB_SIZE && <Topbar handleCallbackCollapseMobile={handleCallbackCollapseMobile} />}
+                    {/* body content */}
                     <Content className="gx-layout-content">
                         <div className="gx-main-content-wrapper" style={{ overflow: 'auto' }}>
                             <PageComponent />
                         </div>
+                        {/* footer content */}
                         <Footer>
                             <div className="gx-layout-footer-content">
                                 <div className="gx-layout-footer-content">Nguyễn Như Ý - NhuYdev - 2022</div>
