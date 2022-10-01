@@ -7,9 +7,7 @@ const CustomScrollbars = (props: any) => {
             {...props}
             autoHide
             universal
-            renderTrackHorizontal={(props: any) => (
-                <div {...props} style={{ display: 'none' }} className="track-horizontal" />
-            )}
+            renderTrackHorizontal={(props: any) => <div {...props} className="track-horizontal" />}
         />
     );
 };

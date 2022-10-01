@@ -8,6 +8,8 @@ interface ContextType {
 }
 
 export const Store = React.createContext<ContextType | undefined>(undefined);
+
+// initial state
 const initialState: InitialStateType = { appLoading: true };
 
 export const ContextProvider = ({ children }: { children: React.ReactNode }) => {

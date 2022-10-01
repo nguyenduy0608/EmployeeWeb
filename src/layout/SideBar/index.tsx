@@ -35,7 +35,6 @@ const SideBar = ({
                     placement="left"
                     closable={false}
                     onClose={handleCallbackCollapseMobile}
-                    destroyOnClose
                     open={collapsedMobile}
                 >
                     <SidebarContent />

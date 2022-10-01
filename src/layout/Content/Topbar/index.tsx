@@ -82,13 +82,13 @@ const Topbar = ({ handleCallbackCollapseMobile }: { handleCallbackCollapseMobile
                         </Popover>
                     </li>
 
-                    {width < TAB_SIZE && (
+                    {/* {width < TAB_SIZE && (
                         <>
                             <li className="gx-user-nav">
                                 <UserInfo />
                             </li>
                         </>
-                    )}
+                    )} */}
                 </ul>
             </Layout.Header>
         </>

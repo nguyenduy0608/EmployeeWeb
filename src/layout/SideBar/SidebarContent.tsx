@@ -1,7 +1,7 @@
 import CustomScrollbars from '@/components/CustomScrollbars';
 import UserInfo from '@/components/UserInfo';
 import { MenuFoldOutlined, MenuUnfoldOutlined, NotificationOutlined } from '@ant-design/icons';
-import { Menu } from 'antd';
+import { Menu, Row } from 'antd';
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
@@ -22,11 +22,11 @@ const SidebarContent = ({
 
     return (
         <>
-            <div className="gx-layout-sider-header">
+            <Row align="middle" className="gx-m-0 gx-layout-sider-header">
                 {!collapsed && (
                     <Link className="gx-d-block gx-pointer" to="/">
                         <img
-                            height={30}
+                            height="40px"
                             alt=""
                             src="https://winds.vn/wp-content/uploads/2021/07/logoWindSoftBlendNew-e1569232144947.png"
                         />
@@ -39,7 +39,7 @@ const SidebarContent = ({
                         <MenuFoldOutlined className="gx-icon-btn" />
                     )}
                 </div>
-            </div>
+            </Row>
             <div className="gx-sidebar-content">
                 {/* top sidebar */}
                 <div className="gx-sidebar-notifications">
