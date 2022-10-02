@@ -8,10 +8,10 @@ export const items: any = [
             {
                 label: 'Dashboard',
                 key: 'dashboard',
-                icon: <IconAntd icon="HomeOutlined" />,
+                icon: <IconAntd icon="DashboardOutlined" />,
                 children: [
                     {
-                        label: 'Crypto',
+                        label: 'Khách hàng',
                         key: 'customer',
                         icon: <IconAntd icon="HomeOutlined" />,
                     },

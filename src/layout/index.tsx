@@ -1,5 +1,6 @@
 import CustomScrollbars from '@/components/CustomScrollbars';
 import { TAB_SIZE } from '@/config/theme';
+import ErrorBoundary from '@/features/Error/ErrorBoundary';
 import useWindowSize from '@/hooks/useWindowSize';
 import SideBar from '@/layout/SideBar';
 import { Layout, Row } from 'antd';
@@ -37,19 +38,21 @@ const PageLayout = (PageComponent: React.JSXElementConstructor<any>) => {
                     {/* top content */}
                     {width < TAB_SIZE && <Topbar handleCallbackCollapseMobile={handleCallbackCollapseMobile} />}
                     {/* body content */}
-                    <Content className="gx-layout-content">
-                        <div className="gx-main-content-wrapper" style={{ overflow: 'auto' }}>
-                            <CustomScrollbars>
-                                <PageComponent />
-                            </CustomScrollbars>
-                        </div>
-                        {/* footer content */}
-                        <Footer>
-                            <div className="gx-layout-footer-content">
-                                <div className="gx-layout-footer-content">WindsSoft Frontend Team - 2022</div>
+                    <ErrorBoundary>
+                        <Content className="gx-layout-content">
+                            <div className="gx-main-content-wrapper" style={{ overflow: 'auto' }}>
+                                <CustomScrollbars>
+                                    <PageComponent />
+                                </CustomScrollbars>
                             </div>
-                        </Footer>
-                    </Content>
+                            {/* footer content */}
+                            <Footer>
+                                <div className="gx-layout-footer-content">
+                                    <div className="gx-layout-footer-content">WindsSoft Frontend Team - 2022</div>
+                                </div>
+                            </Footer>
+                        </Content>
+                    </ErrorBoundary>
                 </Layout>
             </Layout>
         ) : (

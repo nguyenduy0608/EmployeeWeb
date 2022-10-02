@@ -1,12 +1,20 @@
 import { Avatar, Popover, Row } from 'antd';
 import { DownOutlined } from '@ant-design/icons';
 import React from 'react';
+import LocalStorage from '@/apis/LocalStorage';
 
 const UserInfo = () => {
     const userMenuOptions = (
         <ul className="gx-user-popover">
             <li>My Account</li>
-            {/* <li onClick={() => dispatch(AuthActions.logout())}>Logout</li> */}
+            <li
+                onClick={() => {
+                    LocalStorage.removeToken();
+                    window.location.reload();
+                }}
+            >
+                Logout
+            </li>
         </ul>
     );
     return (
