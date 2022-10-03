@@ -2,10 +2,19 @@ import IconAntd from '@/components/IconAntd';
 
 export const items: any = [
     {
-        label: 'Trang chủ',
+        label: <span data-tut="reactour__frontend">Frontend team</span>,
         type: 'group',
-        key: '/',
         children: [
+            {
+                label: 'Giới thiệu 📑',
+                key: '/',
+                icon: <IconAntd icon="NodeExpandOutlined" />,
+            },
+            {
+                label: 'Giúp nhau code 💕',
+                key: 'coding',
+                icon: <IconAntd icon="CodeOutlined" />,
+            },
             {
                 label: 'Thành phần',
                 key: 'dashboard',
@@ -13,36 +22,46 @@ export const items: any = [
                 children: [
                     {
                         label: 'Widget',
-                        key: 'widget',
-                        icon: <IconAntd icon="HomeOutlined" />,
+                        key: 'dashboard/widget',
+                        icon: <IconAntd icon="IdcardOutlined" />,
                     },
                     {
-                        label: 'CRM',
-                        key: 'main/dashboard/crm',
-                        icon: <IconAntd icon="HomeOutlined" />,
+                        label: 'Timeline',
+                        key: 'dashboard/timeline',
+                        icon: <IconAntd icon="SlidersOutlined" />,
                     },
                     {
-                        label: 'Listing',
-                        key: 'main/dashboard/listing',
-                        icon: <IconAntd icon="HomeOutlined" />,
+                        label: 'Pricing table',
+                        key: 'dashboard/pricing',
+                        icon: <IconAntd icon="ProjectOutlined" />,
                     },
                 ],
             },
             {
-                label: 'Component example',
+                label: 'Component hữu ích',
                 key: 'storybook',
-                icon: <IconAntd icon="HomeOutlined" />,
+                icon: <IconAntd icon="MacCommandOutlined" />,
             },
             {
-                label: 'Ghi chú',
-                key: 'main/notes',
-                icon: <IconAntd icon="HomeOutlined" />,
+                label: 'Git work flow',
+                key: 'gitWorkFlow',
+                icon: <IconAntd icon="NodeIndexOutlined" />,
             },
             {
-                label: 'Mạng xã hội',
-                key: 'main/personal',
-                icon: <IconAntd icon="HomeOutlined" />,
+                label: 'Hàm sử dụng nhiều',
+                key: 'function',
+                icon: <IconAntd icon="InteractionOutlined" />,
             },
         ],
+    },
+    {
+        label: <span data-tut="reactour__backend">Backend team</span>,
+        type: 'group',
+        key: '/backend',
+    },
+    {
+        label: <span data-tut="reactour__mobile">Mobile team</span>,
+        type: 'group',
+        key: '/mobile',
     },
 ];

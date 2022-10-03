@@ -58,6 +58,12 @@ const GlobalStyle = createGlobalStyle`
   #__next {
    height: 100%;
   }
+
+  .helper {
+    --reactour-accent: #5cb7b7;
+    line-height: 1.3;
+    color: #2d2323;
+  }
 `;
 
 export default GlobalStyle;

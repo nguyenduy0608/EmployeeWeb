@@ -17,7 +17,7 @@ const SidebarContent = ({
     const location = useLocation();
     const navigate = useNavigate();
 
-    const selectedKeys = location.pathname.substr(1);
+    const selectedKeys = location.pathname.substr(1) || '/';
     const defaultOpenKeys = selectedKeys.split('/')[1] || 'dashboard';
 
     return (
@@ -26,6 +26,7 @@ const SidebarContent = ({
                 {!collapsed && (
                     <Link className="gx-d-block gx-pointer" to="/">
                         <img
+                            data-tut="reactour__logo"
                             height="40px"
                             alt=""
                             src="https://winds.vn/wp-content/uploads/2021/07/logoWindSoftBlendNew-e1569232144947.png"
@@ -42,7 +43,7 @@ const SidebarContent = ({
             </Row>
             <div className="gx-sidebar-content">
                 {/* top sidebar */}
-                <div className="gx-sidebar-notifications">
+                <div className="gx-sidebar-notifications" data-tut="reactour__user_info">
                     {/* user info */}
                     <UserInfo />
                     {/* menu action */}
@@ -67,7 +68,9 @@ const SidebarContent = ({
                             theme="dark"
                             mode="inline"
                             items={items}
-                            onClick={(e) => navigate('/' + e.key)}
+                            onClick={(e) => {
+                                navigate(e.key === '/' ? '/' : '/' + e.key);
+                            }}
                         />
                     </div>
                 </CustomScrollbars>

@@ -36,7 +36,7 @@ const ProjectWidget: React.FC = () => {
                     </li>
                 </ul>
             }
-            title="Project Widget"
+            title="Title card"
         >
             <div className="gx-text-center gx-pt-sm-3">
                 <img
@@ -45,7 +45,7 @@ const ProjectWidget: React.FC = () => {
                     alt="birds"
                 />
 
-                <h2 className="gx-mb-3 gx-mb-sm-4">Eagal Hunt App</h2>
+                <h2 className="gx-mb-3 gx-mb-sm-4">WindsSoft frontend team</h2>
 
                 <ul className="gx-list-inline gx-mb-3 gx-mb-lg-4">
                     <li>

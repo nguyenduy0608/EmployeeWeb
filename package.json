@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@types/humps": "^2.0.2",
+    "@types/react-slick": "^0.23.10",
+    "@types/reactour": "^1.18.2",
     "antd": "^4.23.2",
     "axios": "^0.27.2",
     "dayjs": "^1.11.5",
@@ -24,7 +26,11 @@
     "react-error-boundary": "^3.1.4",
     "react-live": "^2.4.1",
     "react-router-dom": "^6.4.1",
+    "react-slick": "^0.29.0",
     "react-spinners": "^0.13.4",
+    "reactflow": "^11.1.0",
+    "reactour": "^1.18.7",
+    "slick-carousel": "^1.8.1",
     "styled-components": "^5.3.5"
   },
   "devDependencies": {

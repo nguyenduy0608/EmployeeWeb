@@ -1,13 +1,17 @@
 import LocalStorage from '@/apis/LocalStorage';
 import { AuthRoutes, PrivateRoutes, routerPage } from '@/config/routes';
+import { tourConfig } from '@/config/tour';
 import PageLayout from '@/layout';
+import { wait } from '@/utils';
 import React from 'react';
 import { useLocation, useNavigate, useRoutes } from 'react-router-dom';
+import Tour from 'reactour';
 
 // config routes
 const MainPage = () => {
     const navigate = useNavigate();
     const { pathname } = useLocation();
+    const [isTourOpen, setIsTourOpen] = React.useState(false);
 
     let element = useRoutes(LocalStorage.getToken() ? PrivateRoutes : AuthRoutes);
 
@@ -28,7 +32,26 @@ const MainPage = () => {
         }
     }, []);
 
-    return element;
+    React.useEffect(() => {
+        // wait(3000).then(() => setIsTourOpen(true));
+    }, []);
+
+    return (
+        <>
+            {element}
+            <Tour
+                onRequestClose={() => setIsTourOpen(false)}
+                steps={tourConfig}
+                isOpen={isTourOpen}
+                className="helper"
+                rounded={5}
+                accentColor="red"
+
+                // onAfterOpen={this.disableBody}
+                // onBeforeClose={this.enableBody}
+            />
+        </>
+    );
 };
 
 export default PageLayout(MainPage);

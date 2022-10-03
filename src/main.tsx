@@ -7,6 +7,7 @@ import { ContextProvider } from './context/store';
 // import css
 import 'antd/dist/antd.min.css';
 import './overiseStyle/style.min.css';
+import './assets/vendors/styles.css';
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <BrowserRouter>

@@ -9,6 +9,8 @@ import { LOADING_COLOR } from './config/theme';
 import { APP_LOADING } from './context/types';
 import MainPage from './features/MainPage';
 import useCallContext from './hooks/useCallContext';
+import Tour from 'reactour';
+import { tourConfig } from './config/tour';
 
 function App() {
     const { state, dispatch } = useCallContext();
@@ -19,7 +21,7 @@ function App() {
     React.useEffect(() => {
         setTimeout(() => {
             dispatch({ type: APP_LOADING, payload: false });
-        }, 3000);
+        }, 2000);
     }, []);
 
     return (
