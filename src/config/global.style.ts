@@ -58,7 +58,6 @@ const GlobalStyle = createGlobalStyle`
   #__next {
    height: 100%;
   }
-
 `;
 
 export default GlobalStyle;

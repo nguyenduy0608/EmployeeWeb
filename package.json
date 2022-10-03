@@ -8,7 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "storybook": "start-storybook -p 6006",
-    "build-storybook": "build-storybook"
+    "build-storybook": "build-storybook",
+    "chromatic": "npx chromatic --project-token=0026fe792ab3"
   },
   "dependencies": {
     "@types/humps": "^2.0.2",
@@ -40,7 +41,10 @@
     "@types/styled-components": "^5.1.26",
     "@vitejs/plugin-react": "^2.1.0",
     "babel-loader": "^8.2.5",
+    "chromatic": "^6.10.1",
     "typescript": "^4.6.4",
     "vite": "^3.1.0"
-  }
+  },
+  "readme": "ERROR: No README data found!",
+  "_id": "front_base@0.0.0"
 }

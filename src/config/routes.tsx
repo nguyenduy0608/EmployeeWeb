@@ -3,6 +3,8 @@ import HomePage from '@/features/App/home/page';
 import CustomerPage from '@/features/App/customer/pages';
 import NotFoundPage from '@/features/Notfound';
 import RegisterPage from '@/features/Auth/Register';
+import StoryBookPage from '@/features/App/storybook/page';
+import WidgetPage from '@/features/App/widget/page';
 
 // định nghĩa router
 export const routerPage = {
@@ -10,7 +12,9 @@ export const routerPage = {
 
     // private....
     home: '/',
+    widget: '/widget',
     customer: '/customer',
+    storybook: '/storybook',
     // auth....
     login: '/auth/login',
     register: '/auth/register',
@@ -26,8 +30,12 @@ const PrivateRoutes = [
         element: <HomePage />,
     },
     {
-        path: routerPage.customer,
-        element: <CustomerPage />,
+        path: routerPage.widget,
+        element: <WidgetPage />,
+    },
+    {
+        path: routerPage.storybook,
+        element: <StoryBookPage />,
     },
     ...PublicRoutes,
 ];

@@ -4,15 +4,16 @@ export const items: any = [
     {
         label: 'Trang chủ',
         type: 'group',
+        key: '/',
         children: [
             {
-                label: 'Dashboard',
+                label: 'Thành phần',
                 key: 'dashboard',
                 icon: <IconAntd icon="DashboardOutlined" />,
                 children: [
                     {
-                        label: 'Khách hàng',
-                        key: 'customer',
+                        label: 'Widget',
+                        key: 'widget',
                         icon: <IconAntd icon="HomeOutlined" />,
                     },
                     {
@@ -28,8 +29,8 @@ export const items: any = [
                 ],
             },
             {
-                label: 'QL công việc',
-                key: 'main/todo',
+                label: 'Component example',
+                key: 'storybook',
                 icon: <IconAntd icon="HomeOutlined" />,
             },
             {
