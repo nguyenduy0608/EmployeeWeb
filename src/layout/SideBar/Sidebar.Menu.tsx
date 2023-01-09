@@ -35,6 +35,11 @@ export const items: any = [
                         key: 'dashboard/pricing',
                         icon: <IconAntd icon="ProjectOutlined" />,
                     },
+                    {
+                        label: 'Layout Form',
+                        key: 'dashboard/form',
+                        icon: <IconAntd icon="ProjectOutlined" />,
+                    },
                 ],
             },
             {

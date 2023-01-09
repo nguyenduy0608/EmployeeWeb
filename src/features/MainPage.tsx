@@ -13,28 +13,28 @@ const MainPage = () => {
     const { pathname } = useLocation();
     const [isTourOpen, setIsTourOpen] = React.useState(false);
 
-    let element = useRoutes(LocalStorage.getToken() ? PrivateRoutes : AuthRoutes);
+    let element = useRoutes(PrivateRoutes);
 
-    React.useEffect(() => {
-        // nếu đăng nhập và domain không webview và domain không public
-        // if (LocalStorage.getToken() && pathname.includes('webview') && pathname.includes('public')) {
-        if (LocalStorage.getToken()) {
-            navigate(routerPage.home);
-        } else {
-            switch (pathname) {
-                case routerPage.register:
-                    navigate(routerPage.register);
-                    break;
-                default:
-                    navigate(routerPage.login);
-                    break;
-            }
-        }
-    }, []);
+    // React.useEffect(() => {
+    //     // nếu đăng nhập và domain không webview và domain không public
+    //     // if (LocalStorage.getToken() && pathname.includes('webview') && pathname.includes('public')) {
+    //     if (LocalStorage.getToken()) {
+    //         navigate(routerPage.home);
+    //     } else {
+    //         switch (pathname) {
+    //             case routerPage.register:
+    //                 navigate(routerPage.register);
+    //                 break;
+    //             default:
+    //                 navigate(routerPage.login);
+    //                 break;
+    //         }
+    //     }
+    // }, []);
 
-    React.useEffect(() => {
-        // wait(3000).then(() => setIsTourOpen(true));
-    }, []);
+    // React.useEffect(() => {
+    //     // wait(3000).then(() => setIsTourOpen(true));
+    // }, []);
 
     return (
         <>

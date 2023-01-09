@@ -26,9 +26,44 @@ const PageLayout = (PageComponent: React.JSXElementConstructor<any>) => {
             }
         }, []);
 
-        return isLogin ? (
+        // return isLogin ? (
+        //     <Layout className="gx-app-layout">
+        //         {/* sidebar */}
+        //         <SideBar
+        //             collapsedMobile={collapsedMobile}
+        //             handleCallbackCollapseMobile={handleCallbackCollapseMobile}
+        //         />
+        //         {/* content */}
+        //         <Layout>
+        //             {/* top content */}
+        //             {width < TAB_SIZE && <Topbar handleCallbackCollapseMobile={handleCallbackCollapseMobile} />}
+        //             {/* body content */}
+        //             <ErrorBoundary>
+        //                 <Content className="gx-layout-content">
+        //                     <div className="gx-main-content-wrapper" style={{ overflow: 'auto' }}>
+        //                         <CustomScrollbars>
+        //                             <PageComponent />
+        //                         </CustomScrollbars>
+        //                     </div>
+        //                     {/* footer content */}
+        //                     {/* <Footer>
+        //                         <div className="gx-layout-footer-content">
+        //                             <div className="gx-layout-footer-content">WindsSoft Frontend Team - 2022</div>
+        //                         </div>
+        //                     </Footer> */}
+        //                 </Content>
+        //             </ErrorBoundary>
+        //         </Layout>
+        //     </Layout>
+        // ) : (
+        //     <Layout className="gx-app-layout">
+        //         <ContainerAuthStyled justify="center" align="middle">
+        //             <PageComponent />
+        //         </ContainerAuthStyled>
+        //     </Layout>
+        // );
+        return (
             <Layout className="gx-app-layout">
-                {/* sidebar */}
                 <SideBar
                     collapsedMobile={collapsedMobile}
                     handleCallbackCollapseMobile={handleCallbackCollapseMobile}
@@ -54,12 +89,6 @@ const PageLayout = (PageComponent: React.JSXElementConstructor<any>) => {
                         </Content>
                     </ErrorBoundary>
                 </Layout>
-            </Layout>
-        ) : (
-            <Layout className="gx-app-layout">
-                <ContainerAuthStyled justify="center" align="middle">
-                    <PageComponent />
-                </ContainerAuthStyled>
             </Layout>
         );
     };
