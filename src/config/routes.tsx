@@ -9,6 +9,7 @@ import IntroductionPage from '@/features/App/introduction/page';
 import TimeLinePage from '@/features/App/widget/page/timeline';
 import PricingPage from '@/features/App/widget/page/pricing';
 import FormPage from '@/features/App/widget/page/form';
+import DocumentPage from '@/features/App/document/page';
 
 // định nghĩa router
 export const routerPage = {
@@ -23,6 +24,7 @@ export const routerPage = {
     form: '/dashboard/form',
     customer: '/customer',
     storybook: '/storybook',
+    document: '/document',
     // auth....
     login: '/auth/login',
     register: '/auth/register',
@@ -60,6 +62,14 @@ const PrivateRoutes = [
     {
         path: routerPage.storybook,
         element: <StoryBookPage />,
+    },
+    {
+        path: routerPage.storybook,
+        element: <StoryBookPage />,
+    },
+    {
+        path: routerPage.document,
+        element: <DocumentPage />,
     },
     ...PublicRoutes,
 ];

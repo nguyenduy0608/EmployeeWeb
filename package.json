@@ -12,12 +12,14 @@
     "chromatic": "npx chromatic --project-token=0026fe792ab3"
   },
   "dependencies": {
+    "@highlight-run/react": "^2.0.0",
     "@types/humps": "^2.0.2",
     "@types/react-slick": "^0.23.10",
     "@types/reactour": "^1.18.2",
     "antd": "^4.23.2",
     "axios": "^0.27.2",
     "dayjs": "^1.11.5",
+    "highlight.run": "^5.3.1",
     "humps": "^2.0.1",
     "moment": "^2.29.4",
     "react": "^18.2.0",

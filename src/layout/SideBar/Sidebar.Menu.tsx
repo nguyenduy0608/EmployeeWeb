@@ -57,6 +57,11 @@ export const items: any = [
                 key: 'function',
                 icon: <IconAntd icon="InteractionOutlined" />,
             },
+            {
+                label: 'Tài liệu',
+                key: 'document',
+                icon: <IconAntd icon="AccountBookOutlined" />,
+            },
         ],
     },
     {
