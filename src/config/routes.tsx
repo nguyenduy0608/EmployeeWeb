@@ -10,6 +10,7 @@ import TimeLinePage from '@/features/App/widget/page/timeline';
 import PricingPage from '@/features/App/widget/page/pricing';
 import FormPage from '@/features/App/widget/page/form';
 import DocumentPage from '@/features/App/document/page';
+import ToolBuilderPage from '@/features/App/tools/ToolBuilderPage';
 
 // định nghĩa router
 export const routerPage = {
@@ -25,6 +26,7 @@ export const routerPage = {
     customer: '/customer',
     storybook: '/storybook',
     document: '/document',
+    tool: '/tool',
     // auth....
     login: '/auth/login',
     register: '/auth/register',
@@ -70,6 +72,10 @@ const PrivateRoutes = [
     {
         path: routerPage.document,
         element: <DocumentPage />,
+    },
+    {
+        path: routerPage.tool,
+        element: <ToolBuilderPage />,
     },
     ...PublicRoutes,
 ];

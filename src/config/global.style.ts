@@ -2,7 +2,6 @@ import { createGlobalStyle } from 'styled-components';
 
 const GlobalStyle = createGlobalStyle`
   :root {
-    font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
     color-scheme: light dark;
     color: rgba(255, 255, 255, 0.87);
     background-color: #242424;
@@ -35,7 +34,6 @@ const GlobalStyle = createGlobalStyle`
 
   * {
     box-sizing: inherit;
-    font-family: 'Quicksand', sans-serif !important;
   }
 
 
@@ -46,6 +44,7 @@ const GlobalStyle = createGlobalStyle`
     width: 100vw;
     overflow-x: hidden;
     font-size: 1.5rem;
+    font-family: 'Quicksand', sans-serif ;
   }
 
 
@@ -64,6 +63,34 @@ const GlobalStyle = createGlobalStyle`
     line-height: 1.3;
     color: #2d2323;
   }
+
+  .selection-box {
+	 display: flex;
+	 align-items: center;
+	 height: 32px;
+	 padding: 10px;
+	 position: relative;
+  }
+  .selection-box .selection-icon {
+    display: inline-block;
+    width: 3px;
+    height: 18px;
+    background: #005dcc;
+  }
+  .selection-box .selection-title {
+    margin-left: 10px;
+    font-size: 16px;
+    display: inline-block;
+    padding-top: 2px;
+    color: #005dcc;
+    font-weight: 600;
+  }
+
+  pre {
+     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace !important;
+  }
+ 
 `;
 
 export default GlobalStyle;

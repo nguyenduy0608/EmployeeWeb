@@ -16,6 +16,11 @@ export const items: any = [
                 icon: <IconAntd icon="CodeOutlined" />,
             },
             {
+                label: 'Tool builder 🤡',
+                key: 'tool',
+                icon: <IconAntd icon="ToolOutlined" />,
+            },
+            {
                 label: 'Thành phần',
                 key: 'dashboard',
                 icon: <IconAntd icon="DashboardOutlined" />,
@@ -47,31 +52,31 @@ export const items: any = [
                 key: 'storybook',
                 icon: <IconAntd icon="MacCommandOutlined" />,
             },
-            {
-                label: 'Git work flow',
-                key: 'gitWorkFlow',
-                icon: <IconAntd icon="NodeIndexOutlined" />,
-            },
+            // {
+            //     label: 'Git work flow',
+            //     key: 'gitWorkFlow',
+            //     icon: <IconAntd icon="NodeIndexOutlined" />,
+            // },
             {
                 label: 'Hàm sử dụng nhiều',
                 key: 'function',
                 icon: <IconAntd icon="InteractionOutlined" />,
             },
-            {
-                label: 'Tài liệu',
-                key: 'document',
-                icon: <IconAntd icon="AccountBookOutlined" />,
-            },
+            // {
+            //     label: 'Tài liệu',
+            //     key: 'document',
+            //     icon: <IconAntd icon="AccountBookOutlined" />,
+            // },
         ],
     },
-    {
-        label: <span data-tut="reactour__backend">Backend team</span>,
-        type: 'group',
-        key: '/backend',
-    },
-    {
-        label: <span data-tut="reactour__mobile">Mobile team</span>,
-        type: 'group',
-        key: '/mobile',
-    },
+    // {
+    //     label: <span data-tut="reactour__backend">Backend team</span>,
+    //     type: 'group',
+    //     key: '/backend',
+    // },
+    // {
+    //     label: <span data-tut="reactour__mobile">Mobile team</span>,
+    //     type: 'group',
+    //     key: '/mobile',
+    // },
 ];
