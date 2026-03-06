@@ -1,10 +1,9 @@
 import { Notification } from '@/utils';
 import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
 import { camelizeKeys, decamelizeKeys } from 'humps';
-import LocalStorage from './LocalStorage';
 
 const AxiosClient = axios.create({
-    baseURL: process.env.REACT_APP_API_URL,
+    baseURL: '',
     headers: {
         'content-type': 'application/json',
     },
@@ -12,12 +11,7 @@ const AxiosClient = axios.create({
 
 // handle request to convert all api requests to snake_case
 AxiosClient.interceptors.request.use(async (config: AxiosRequestConfig) => {
-    const token = LocalStorage.getToken();
-
     const newConfig = { ...config };
-    if (token && newConfig.headers) {
-        newConfig.headers.token = `${token}`;
-    }
 
     if (newConfig.headers && newConfig.headers['Content-Type'] === 'multipart/form-data') return newConfig;
 

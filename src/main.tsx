@@ -3,13 +3,15 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import ErrorBoundary from './features/Error/ErrorBoundary';
 import { BrowserRouter } from 'react-router-dom';
-import { ContextProvider } from './context/store';
 import { H } from 'highlight.run';
+import { ErrorBoundary as ErrorBoundaryLibra } from '@highlight-run/react';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { queryClient } from './config/queryClient';
 // import css
 import 'antd/dist/antd.min.css';
 import './overiseStyle/style.min.css';
 import './assets/vendors/styles.css';
-import { ErrorBoundary as ErrorBoundaryLibra } from '@highlight-run/react';
+
 H.init('jdk0mve5');
 H.init('jdk0mve5', {
     environment: 'production',
@@ -23,11 +25,11 @@ H.identify('khanhandli@gmail.com', {
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <ErrorBoundaryLibra showDialog>
         <BrowserRouter>
-            <ContextProvider>
+            <QueryClientProvider client={queryClient}>
                 <ErrorBoundary>
                     <App />
                 </ErrorBoundary>
-            </ContextProvider>
+            </QueryClientProvider>
         </BrowserRouter>
-    </ErrorBoundaryLibra>
+    </ErrorBoundaryLibra>,
 );

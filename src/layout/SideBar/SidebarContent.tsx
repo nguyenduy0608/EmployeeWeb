@@ -18,21 +18,12 @@ const SidebarContent = ({
     const navigate = useNavigate();
 
     const selectedKeys = location.pathname.substr(1) || '/';
-    const defaultOpenKeys = selectedKeys.split('/')[1] || 'dashboard';
+    const defaultOpenKeys = selectedKeys !== '/' && selectedKeys.includes('/') ? [selectedKeys.split('/')[0]] : [];
 
     return (
         <>
             <Row align="middle" className="gx-m-0 gx-layout-sider-header">
-                {!collapsed && (
-                    <Link className="gx-d-block gx-pointer" to="/">
-                        <img
-                            data-tut="reactour__logo"
-                            height="40px"
-                            alt=""
-                            src="https://winds.vn/wp-content/uploads/2021/07/logoWindSoftBlendNew-e1569232144947.png"
-                        />
-                    </Link>
-                )}
+                {!collapsed && <Link className="gx-d-block gx-pointer" to="/"></Link>}
                 <div className="gx-linebar" onClick={handleCallbackCollapsed}>
                     {collapsed ? (
                         <MenuUnfoldOutlined className="gx-icon-btn" />
@@ -46,24 +37,12 @@ const SidebarContent = ({
                 <div className="gx-sidebar-notifications" data-tut="reactour__user_info">
                     {/* user info */}
                     <UserInfo />
-                    {/* menu action */}
-                    <ul className="gx-app-nav gx-mt-4">
-                        <li>
-                            <NotificationOutlined />
-                        </li>
-                        <li>
-                            <NotificationOutlined />
-                        </li>
-                        <li>
-                            <NotificationOutlined />
-                        </li>
-                    </ul>
                 </div>
                 {/* sidebar menu */}
                 <CustomScrollbars className="gx-layout-sider-scrollbar">
                     <div className="gx-menu-group">
                         <MenuStyled
-                            defaultOpenKeys={[defaultOpenKeys]}
+                            defaultOpenKeys={defaultOpenKeys}
                             selectedKeys={[selectedKeys]}
                             theme="dark"
                             mode="inline"

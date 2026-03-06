@@ -17,7 +17,7 @@ const Topbar = ({ handleCallbackCollapseMobile }: { handleCallbackCollapseMobile
                 <div className="gx-linebar gx-mr-3">
                     <MenuOutlined className="gx-icon-btn" onClick={handleCallbackCollapseMobile} />
                 </div>
-                <Link className="gx-d-block gx-d-lg-none gx-pointer" to="/">
+                <Link className="gx-d-block gx-d-lg-none gx-pointer" to="/customer">
                     <img
                         height={30}
                         alt=""
@@ -81,14 +81,6 @@ const Topbar = ({ handleCallbackCollapseMobile }: { handleCallbackCollapseMobile
                             </span>
                         </Popover>
                     </li>
-
-                    {/* {width < TAB_SIZE && (
-                        <>
-                            <li className="gx-user-nav">
-                                <UserInfo />
-                            </li>
-                        </>
-                    )} */}
                 </ul>
             </Layout.Header>
         </>
