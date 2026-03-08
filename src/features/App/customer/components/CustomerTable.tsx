@@ -1,4 +1,4 @@
-import DeleteOutlined from '@ant-design/icons/DeleteOutlined';
+﻿import DeleteOutlined from '@ant-design/icons/DeleteOutlined';
 import EditOutlined from '@ant-design/icons/EditOutlined';
 import { Button, Popconfirm, Space, Table } from 'antd';
 import type { ColumnsType } from 'antd/lib/table';
@@ -25,6 +25,13 @@ const CustomerTable = ({ customers, loading, currentPage, pageSize, onEdit, onDe
             width: 70,
             align: 'center',
             render: (_, __, index) => (currentPage - 1) * pageSize + index + 1,
+        },
+        {
+            title: boldTitle('Mã'),
+            dataIndex: 'code',
+            key: 'code',
+            align: 'center',
+            width: 120,
         },
         {
             title: boldTitle('Họ tên'),
@@ -68,7 +75,7 @@ const CustomerTable = ({ customers, loading, currentPage, pageSize, onEdit, onDe
                         aria-label={`Sửa ${record.fullName}`}
                     />
                     <Popconfirm
-                        title="Bạn có chắc muốn xóa nhân viên này?"
+                        title="Bạn có chắc muốn xóa khách hàng này?"
                         okText="Xóa"
                         cancelText="Hủy"
                         onConfirm={() => onDelete(record.id)}
@@ -88,8 +95,8 @@ const CustomerTable = ({ customers, loading, currentPage, pageSize, onEdit, onDe
             loading={loading}
             pagination={false}
             bordered
-            locale={{ emptyText: 'Chưa có nhân viên nào' }}
-            scroll={{ x: 900 }}
+            locale={{ emptyText: 'Chưa có khách hàng nào' }}
+            scroll={{ x: 1000 }}
         />
     );
 };

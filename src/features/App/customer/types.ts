@@ -1,5 +1,6 @@
 export type Customer = {
     id: string;
+    code: string;
     fullName: string;
     dob: string;
     email: string;

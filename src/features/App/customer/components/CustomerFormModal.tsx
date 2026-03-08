@@ -1,4 +1,4 @@
-import { DatePicker, Form, Input, Modal } from 'antd';
+﻿import { DatePicker, Form, Input, Modal } from 'antd';
 import moment, { Moment } from 'moment';
 import React from 'react';
 import type { Customer, CustomerFormValues } from '../types';
@@ -23,6 +23,7 @@ const CustomerFormModal = ({ visible, customer, submitting, onCancel, onSubmit }
 
         if (customer) {
             form.setFieldsValue({
+                code: customer.code,
                 fullName: customer.fullName,
                 dob: moment(customer.dob, 'YYYY-MM-DD'),
                 email: customer.email,
@@ -39,13 +40,14 @@ const CustomerFormModal = ({ visible, customer, submitting, onCancel, onSubmit }
         const values = await form.validateFields();
         await onSubmit(
             {
+                code: values.code.trim(),
                 fullName: values.fullName.trim(),
                 dob: values.dob.format('YYYY-MM-DD'),
                 email: values.email.trim(),
                 phone: values.phone.trim(),
                 address: values.address.trim(),
             },
-            customer?.id
+            customer?.id,
         );
         form.resetFields();
     };
@@ -62,6 +64,23 @@ const CustomerFormModal = ({ visible, customer, submitting, onCancel, onSubmit }
             confirmLoading={submitting}
         >
             <Form<CustomerFormUiValues> form={form} layout="vertical">
+                <Form.Item
+                    label="Mã"
+                    name="code"
+                    rules={[
+                        { required: true, message: 'Vui lòng nhập mã' },
+                        { max: 50, message: 'Mã không quá 50 ký tự' },
+                        {
+                            validator: async (_, value: string) => {
+                                if (!value || value.trim()) return;
+                                throw new Error('Mã không được chỉ chứa khoảng trắng');
+                            },
+                        },
+                    ]}
+                >
+                    <Input placeholder="Nhập mã" />
+                </Form.Item>
+
                 <Form.Item
                     label="Họ tên"
                     name="fullName"

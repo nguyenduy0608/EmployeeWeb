@@ -27,8 +27,11 @@ type ApiCustomer = {
 
 const sanitizeCustomer = (item: Partial<Customer>): Customer => {
     const apiItem = item as ApiCustomer & Partial<Customer>;
+    const code = String(apiItem.code ?? apiItem.id ?? '');
+    const fallbackId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     return {
-        id: String(apiItem.id ?? apiItem.code ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`),
+        id: String(apiItem.id ?? (code || fallbackId)),
+        code,
         fullName: String(apiItem.fullName ?? apiItem.name ?? ''),
         dob: String(apiItem.dob ?? ''),
         email: String(apiItem.email ?? ''),
@@ -39,6 +42,7 @@ const sanitizeCustomer = (item: Partial<Customer>): Customer => {
 
 const toApiPayload = (payload: CustomerCreatePayload | CustomerUpdatePayload): ApiCustomer => {
     return {
+        code: payload.code,
         name: payload.fullName,
         phone: payload.phone,
         dob: payload.dob,
